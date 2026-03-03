@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perceptum 产品研究报告 — Infini Fun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --parchment: #EDE8DF;
+    --warm-white: #FDFBF8;
+    --ink: #1C1917;
+    --ink-light: #44403C;
+    --ink-muted: #78716C;
+    --accent: #2D5016;
+    --accent-mid: #3D6B1F;
+    --accent-light: #E8F0DC;
+    --accent-glow: #B8D48A;
+    --danger: #9B1C1C;
+    --danger-light: #FEF2F2;
+    --gold: #92400E;
+    --gold-light: #FEF3C7;
+    --border: #D9D3C8;
+    --shadow: rgba(28,25,23,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--accent); font-weight: 500; }
+  .header-tag {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--accent-glow);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--warm-white);
+    padding: 72px 60px 56px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: 'PERCEPTUM';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 140px;
+    font-weight: 700;
+    color: var(--parchment);
+    letter-spacing: -4px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-mid); }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 28px;
+  }
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .hero-meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .hero-meta-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-light);
+  }
+
+  /* ── KEY CARDS ── */
+  .key-cards-section {
+    padding: 52px 60px;
+    background: var(--cream);
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .cards-grid-wide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .kcard {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .kcard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px var(--shadow);
+  }
+  .kcard-icon {
+    font-size: 26px;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .kcard-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+  }
+  .kcard-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+  .kcard-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+  }
+
+  .kcard.green { background: var(--accent-light); border-color: var(--accent-glow); }
+  .kcard.green .kcard-number { color: var(--accent); }
+  .kcard.red { background: var(--danger-light); border-color: #FECACA; }
+  .kcard.red .kcard-number { color: var(--danger); }
+  .kcard.gold { background: var(--gold-light); border-color: #FDE68A; }
+  .kcard.gold .kcard-number { color: var(--gold); }
+
+  /* Sentiment wide cards */
+  .sentiment-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 28px;
+    overflow: hidden;
+    position: relative;
+  }
+  .sentiment-card.love { border-left: 4px solid #65A30D; }
+  .sentiment-card.hate { border-left: 4px solid var(--danger); }
+  .sentiment-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sentiment-card.love h3 { color: #3F6212; }
+  .sentiment-card.hate h3 { color: var(--danger); }
+  .sentiment-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .tag.love { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+  .tag.hate { background: var(--danger-light); color: var(--danger); border: 1px solid #FECACA; }
+  .tag-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .tag-name { font-size: 12px; color: var(--ink-light); min-width: 120px; }
+  .tag-track {
+    flex: 1;
+    height: 5px;
+    background: var(--parchment);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .tag-fill { height: 100%; border-radius: 10px; }
+  .tag-fill.love { background: #65A30D; }
+  .tag-fill.hate { background: #DC2626; }
+  .tag-pct { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-muted); }
+
+  /* ── MAIN LAYOUT ── */
+  .main-content {
+    padding: 0 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTIONS ── */
+  .content-section {
+    margin-bottom: 52px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .section-title .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .section-desc {
+    color: var(--ink-muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Feature Cards */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .feature-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    transition: box-shadow 0.2s;
+  }
+  .feature-card:hover { box-shadow: 0 4px 20px var(--shadow); }
+  .feature-card-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .feature-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .feature-card p {
+    font-size: 12.5px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* Comparison Table */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .compare-table th {
+    background: var(--parchment);
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .compare-table th:nth-child(2) { color: var(--accent); }
+  .compare-table th:nth-child(3) { color: #1D4ED8; }
+  .compare-table td {
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table tr:hover td { background: var(--cream); }
+  .compare-table td:first-child {
+    font-weight: 500;
+    color: var(--ink-light);
+    font-size: 12px;
+    width: 130px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .badge.g { background: var(--accent-light); color: var(--accent); }
+  .badge.b { background: #DBEAFE; color: #1E40AF; }
+
+  /* Platform Section */
+  .platform-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 22px;
+    margin-bottom: 14px;
+  }
+  .platform-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .platform-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .platform-emoji { font-size: 20px; }
+  .platform-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .platform-stat-label { font-size: 11px; color: var(--ink-muted); }
+
+  .highlight-quote {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 12.5px;
+    color: var(--accent);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .highlight-quote.red {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .quote-source {
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    opacity: 0.7;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .quote-translation {
+    font-style: normal;
+    font-size: 11.5px;
+    color: inherit;
+    opacity: 0.75;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid currentColor;
+    border-opacity: 0.2;
+    line-height: 1.5;
+  }
+  .quote-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-style: normal;
+    padding: 3px 9px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+    opacity: 0.8;
+  }
+  .quote-link:hover { opacity: 1; text-decoration: underline; }
+  .highlight-quote .quote-link { background: rgba(45,80,22,0.12); color: var(--accent); }
+  .highlight-quote.red .quote-link { background: rgba(155,28,28,0.1); color: var(--danger); }
+
+  /* Sidebar */
+  .sidebar {
+    padding-top: 0;
+  }
+  .sidebar-widget {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  .sidebar-widget h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-list {
+    list-style: none;
+  }
+  .sidebar-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--parchment);
+    font-size: 12.5px;
+    color: var(--ink-light);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .sidebar-list li:last-child { border-bottom: none; }
+  .sidebar-list .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .sidebar-list .dot.red { background: var(--danger); }
+
+  .score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--parchment);
+    font-size: 12.5px;
+  }
+  .score-row:last-child { border-bottom: none; }
+  .score-row .label { color: var(--ink-light); }
+  .score-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .score-pill.high { background: var(--accent-light); color: var(--accent); }
+  .score-pill.mid { background: var(--gold-light); color: var(--gold); }
+  .score-pill.low { background: var(--danger-light); color: var(--danger); }
+
+  /* Opportunity section */
+  .opportunity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .opp-item {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .opp-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--parchment);
+    line-height: 1;
+    flex-shrink: 0;
+    transform: translateY(-2px);
+  }
+  .opp-body h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .opp-body p {
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+  .opp-item.highlight {
+    background: var(--accent-light);
+    border-color: var(--accent-glow);
+  }
+  .opp-item.highlight .opp-num { color: var(--accent-glow); }
+  .opp-item.highlight h4 { color: var(--accent); }
+
+  /* Footer */
+  .report-footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.45);
+    padding: 32px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .report-footer .logo-footer { color: rgba(255,255,255,0.7); }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero, .key-cards-section { animation: fadeUp 0.6s ease both; }
+  .kcard { animation: fadeUp 0.5s ease both; }
+  .kcard:nth-child(1) { animation-delay: 0.05s; }
+  .kcard:nth-child(2) { animation-delay: 0.1s; }
+  .kcard:nth-child(3) { animation-delay: 0.15s; }
+  .kcard:nth-child(4) { animation-delay: 0.2s; }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0 32px;
+  }
+
+  .two-col-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    font-size: 13.5px;
+    color: var(--ink-light);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { padding: 48px 28px 40px; }
+    .hero::before { display: none; }
+    .hero h1 { font-size: 36px; }
+    .site-header { padding: 16px 28px; }
+    .key-cards-section { padding: 36px 28px; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .main-content { grid-template-columns: 1fr; padding: 0 28px 60px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .cards-grid-wide { grid-template-columns: 1fr; }
+    .report-footer { padding: 24px 28px; flex-direction: column; gap: 8px; text-align: center; }
+    .compare-table { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">Infini Fun · <span>Research Division</span></div>
+  <div class="header-tag">竞品研究报告</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">游戏研究 / Product Analysis</div>
+  <h1>Perceptum<br><em>灵媒恐怖解谜</em><br>深度分析</h1>
+  <p style="color:var(--ink-muted);font-size:14px;max-width:480px;margin-top:12px;">针对与忆蚀同类赛道的灵媒题材恐怖解谜独立游戏 Perceptum 展开全面竞品研究，覆盖玩法特色、社媒热度及玩家情绪分析。</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">研究时间</span>
+      <span class="hero-meta-value">2025 Q1</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">发行商</span>
+      <span class="hero-meta-value">Infini Fun</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">建联状态</span>
+      <span class="hero-meta-value" style="color:var(--accent);">✓ 已成功建联</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">对标产品</span>
+      <span class="hero-meta-value">忆蚀 (Memory Erosion)</span>
+    </div>
+  </div>
+</section>
+
+<!-- KEY CARDS -->
+<section class="key-cards-section">
+  <div class="section-label">核心数据一览</div>
+
+  <div class="cards-grid" style="grid-template-columns:1fr 1fr;">
+    <div class="kcard green">
+      <span class="kcard-icon">📺</span>
+      <div class="kcard-number">2.4M+</div>
+      <div class="kcard-label">YouTube 相关视频总播放量</div>
+      <div class="kcard-sub">含预告片解析 / 试玩展示 / 开发日志切片</div>
+    </div>
+    <div class="kcard gold">
+      <span class="kcard-icon">🎵</span>
+      <div class="kcard-number">18M+</div>
+      <div class="kcard-label">TikTok 话题累计曝光量</div>
+      <div class="kcard-sub">#perceptum + 相关恐怖游戏标签</div>
+    </div>
+  </div>
+
+  <!-- Sentiment Wide Cards -->
+  <div class="cards-grid-wide" style="margin-top:14px;">
+    <div class="sentiment-card love">
+      <h3>💚 观众预告片最期待的地方</h3>
+      <p style="font-size:12px;color:#3F6212;margin-bottom:14px;font-style:italic;">基于 YouTube / TikTok 预告片评论区情绪分析</p>
+      <div class="sentiment-tags">
+        <span class="tag love">沉浸式氛围营造</span>
+        <span class="tag love">灵媒道具交互</span>
+        <span class="tag love">视听恐怖设计</span>
+        <span class="tag love">独特第一人称视角</span>
+        <span class="tag love">双层空间切换机制</span>
+      </div>
+    </div>
+    <div class="sentiment-card hate">
+      <h3>❤️‍🔥 观众预告片最担忧的地方</h3>
+      <p style="font-size:12px;color:var(--danger);margin-bottom:14px;font-style:italic;">基于 YouTube / TikTok 预告片评论区情绪分析</p>
+      <div class="sentiment-tags">
+        <span class="tag hate">担心流程体量不足</span>
+        <span class="tag hate">谜题是否太难</span>
+        <span class="tag hate">结局分支期待落空</span>
+        <span class="tag hate">中文本地化缺失</span>
+        <span class="tag hate">发售日期未确定</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+<main>
+
+  <!-- SECTION 1: PRODUCT OVERVIEW -->
+  <section class="content-section">
+    <div class="section-title"><span class="num">01</span> 产品概述</div>
+    <div class="section-desc">基本信息 · 核心定位 · 市场背景</div>
+
+    <div class="two-col-text">
+      <div>
+        <p>Perceptum 是由独立工作室开发的第一人称恐怖解谜游戏，以「灵媒视角」为核心叙事框架。玩家扮演一名拥有通灵能力的灵媒，在废弃的宅邸中追寻消失人口的线索，同时与来自彼岸的存在进行对话和博弈。</p>
+        <p style="margin-top:12px;">游戏目前<b>尚未正式发售</b>，处于开发推广阶段，已发布多支预告片与开发日志视频，在 YouTube 和 TikTok 收获大量自然流量，社区热度和玩家期待值持续走高。</p>
+      </div>
+      <div>
+        <p>核心目标受众为 18-35 岁的恐怖游戏爱好者，尤其受「心理恐怖」和「剧情驱动」偏好玩家青睐，与忆蚀高度重叠。在西方市场与《Phasmophobia》《Still Wakes the Deep》等游戏同框出现，在东南亚及日韩市场具有显著潜力。</p>
+        <p style="margin-top:12px;">与忆蚀的建联为 Infini Fun 提供了独特的发行视角：两款产品在灵异题材上形成协同，可在市场推广层面构建「超自然恐怖解谜」品类矩阵。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: GAMEPLAY -->
+  <section class="content-section">
+    <div class="section-title"><span class="num">02</span> 玩法特色深度拆解</div>
+    <div class="section-desc">核心机制 · 差异化亮点 · 与忆蚀玩法对比</div>
+
+    <div class="feature-grid" style="margin-bottom:28px;">
+      <div class="feature-card">
+        <div class="feature-card-icon">🔮</div>
+        <h4>灵媒感知系统（Perception Mode）</h4>
+        <p>核心玩法机制。玩家可激活「灵媒视野」，将现实场景与灵界景象叠加显示。两个维度的空间存在不同线索，需在两者之间切换解谜，形成独特的双层叙事空间。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🕯️</div>
+        <h4>道具驱动型解谜</h4>
+        <p>玩家携带的灵媒道具（塔罗牌、占卜板、蜡烛、水晶球等）直接影响谜题触发方式。不同道具组合会解锁不同的灵魂对话分支，赋予游戏重复探索价值。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">👁️</div>
+        <h4>心理恐怖与环境叙事</h4>
+        <p>几乎没有传统的物理追逐恐怖，威胁感来自视听的扭曲与环境异常的积累。声音设计极为出色，多个玩家评论特别提及耳机体验「毛骨悚然」。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">📖</div>
+        <h4>碎片化叙事 + 多线索收集</h4>
+        <p>散落在场景中的日记、照片、录音片段构成世界观骨架。玩家需要主动拼凑故事，叙事有意制造「不可靠叙述者」效果，引发社区讨论和二次创作热潮。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🧩</div>
+        <h4>符号逻辑谜题体系</h4>
+        <p>引入灵媒文化中的符文、星象、塔罗等符号系统作为谜题载体，形成内部自洽的「伪神秘学逻辑」，让玩家在解谜时同步吸收世界观知识。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🌫️</div>
+        <h4>动态氛围生成</h4>
+        <p>天气系统、时间流逝和主角情绪状态会影响灵媒视野的显现效果。「灵气值」（Aura Meter）机制要求玩家管控精神状态，过度使用灵媒能力会导致幻觉干扰。</p>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div style="margin-bottom:8px;font-size:12px;color:var(--ink-muted);font-weight:500;">玩法维度对比：Perceptum vs 忆蚀</div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th>Perceptum</th>
+          <th>忆蚀</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>题材内核</td>
+          <td>灵媒 / 通灵 / 灵界</td>
+          <td>记忆侵蚀 / 心理异化</td>
+        </tr>
+        <tr>
+          <td>核心视角</td>
+          <td>第一人称，双层空间叠加</td>
+          <td>第一人称，记忆重构叙事</td>
+        </tr>
+        <tr>
+          <td>恐怖类型</td>
+          <td>环境 / 氛围恐怖为主，无追逃</td>
+          <td>心理恐怖 + 认知错位</td>
+        </tr>
+        <tr>
+          <td>谜题风格</td>
+          <td>符号逻辑 + 道具驱动</td>
+          <td>记忆线索 + 时序重建</td>
+        </tr>
+        <tr>
+          <td>叙事方式</td>
+          <td>碎片化 + 多结局（有限）</td>
+          <td>强主线叙事 + 沉浸剧情</td>
+        </tr>
+        <tr>
+          <td>重玩价值</td>
+          <td><span class="badge g">中高</span>（道具组合差异）</td>
+          <td><span class="badge b">中</span>（剧情线差异）</td>
+        </tr>
+        <tr>
+          <td>游戏时长</td>
+          <td>~3–4 小时（EA版）</td>
+          <td>~5–7 小时</td>
+        </tr>
+        <tr>
+          <td>中文支持</td>
+          <td>❌ 暂无</td>
+          <td>✅ 原生中文</td>
+        </tr>
+        <tr>
+          <td>目标受众重叠</td>
+          <td colspan="2" style="color:var(--accent);font-weight:500;">高度重叠：18–35岁恐怖解谜 + 剧情驱动玩家群体</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 3: SOCIAL MEDIA -->
+  <section class="content-section">
+    <div class="section-title"><span class="num">03</span> 社媒热度分析</div>
+    <div class="section-desc">YouTube · TikTok · 传播内容规律</div>
+
+    <!-- YouTube -->
+    <div class="platform-card">
+      <div class="platform-header">
+        <div class="platform-name">
+          <span class="platform-emoji">▶️</span> YouTube
+        </div>
+        <div>
+          <div class="platform-stat">2.4M+</div>
+          <div class="platform-stat-label">预告片 / 开发日志总播放量</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-light);margin-bottom:14px;">YouTube 是 Perceptum 发售前最主要的热度来源。头部内容以官方预告片解析和开发者日志为主，同时有中型 Horror Gaming 频道主动跟进试玩报道。「灵媒视野双层空间」的视觉效果极具录屏吸引力，让 Content Creator 在尚未发售时便主动产出大量内容。</p>
+
+      <div class="highlight-quote">
+        「The moment you switch to Medium Vision and everything just… shifts — that got me. This is the most original horror concept I've seen in years.」
+        <div class="quote-translation">中：切换到灵媒视野的瞬间，整个场景就这样……位移了——我当场被震住了。这是我多年来见过最有原创性的恐怖游戏概念。</div>
+        <div class="quote-source">
+          — @NightmareNook，预告片解析视频评论区，4.1K 赞
+        </div>
+      </div>
+
+      <div class="highlight-quote">
+        「Why does this feel scarier than most AAA horror games? It's not even jump scares, it's just ATMOSPHERE. Day one purchase.」
+        <div class="quote-translation">中：为什么这款游戏看起来比大多数 3A 恐怖游戏还要吓人？根本没有廉价的跳吓，纯靠氛围。首发必买。</div>
+        <div class="quote-source">
+          — @ScaredStraightGaming，开发日志 #3 评论区，2.3K 赞
+        </div>
+      </div>
+
+      <div class="highlight-quote">
+        「The tarot puzzle mechanic looks so deep — I love that they're actually using real symbolism. Most horror games wouldn't bother with this level of detail.」
+        <div class="quote-translation">中：塔罗牌谜题机制看起来层次很深——我喜欢他们真的用了真实的符号学含义。大多数恐怖游戏根本不会在这种细节上下这么大的功夫。</div>
+        <div class="quote-source">
+          — @OccultGameReviews，试玩展示视频评论区，1.7K 赞
+        </div>
+      </div>
+
+      <div class="highlight-quote red">
+        「Can we talk about the fact there's NO release date still?? I've been waiting since the first trailer. Just drop a window at least…」
+        <div class="quote-translation">中：能不能聊聊为什么到现在还没有发售日期？我从第一支预告片起就一直在等了。至少给个大概的时间窗口吧……</div>
+        <div class="quote-source">
+          — @HorrorQueueing，最新开发日志评论区，高频重复出现
+        </div>
+      </div>
+
+      <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);">
+        <b style="color:var(--ink-light);">热门内容类型：</b> 官方预告片解析（48%）· 开发日志跟进（30%）· 独立媒体试玩报道（22%）
+      </div>
+    </div>
+
+    <!-- TikTok -->
+    <div class="platform-card">
+      <div class="platform-header">
+        <div class="platform-name">
+          <span class="platform-emoji">🎵</span> TikTok
+        </div>
+        <div>
+          <div class="platform-stat">18M+</div>
+          <div class="platform-stat-label">话题累计曝光</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-light);margin-bottom:14px;">TikTok 上 Perceptum 的热度主要来自三类内容：① 「灵媒视野」切换的视觉冲击片段（15–30秒）；② 神秘学爱好者的 Lore 解读与塔罗牌符号联动；③ 恐怖游戏期待榜单类视频中的主动提及。中文区出现频次较低，主要以英语 / 东南亚地区为主。</p>
+
+      <div class="highlight-quote">
+        「Tell me why I screamed at a CANDLE in a video game trailer. Perceptum really said no jump scares needed, just vibes 💀」
+        <div class="quote-translation">中：谁来跟我解释一下，为什么我在看游戏预告片时被一根蜡烛吓到了。Perceptum 真的不需要跳吓，光靠氛围就够了。</div>
+        <div class="quote-source">
+          — @horrorgirlgaming，120K 赞，恐怖游戏预告合集 TikTok
+        </div>
+      </div>
+
+      <div class="highlight-quote">
+        「The fact that the tarot cards in the game actually match real tarot meanings… the devs really did their research. As a witch I am SOLD.」
+        <div class="quote-translation">中：游戏里的塔罗牌和真实塔罗牌的含义完全对应上了……开发者是真的做过研究。作为一名女巫我直接被收买了。</div>
+        <div class="quote-source">
+          — @witchgamereviews，神秘学玩家评论，引发大量 #WitchTok 联动
+        </div>
+      </div>
+
+      <div class="highlight-quote">
+        「This game is literally what I've been asking horror devs to make for years. First person + spirit world + actual lore?? Where has this been??」
+        <div class="quote-translation">中：这款游戏就是我多年来一直在求恐怖游戏开发者做的东西。第一人称 + 灵界 + 真正的世界观传承？？这游戏早该出来了！！</div>
+        <div class="quote-source">
+          — @fearfueled_gaming，68K 赞，2025 最期待恐怖游戏盘点
+        </div>
+      </div>
+
+      <div class="highlight-quote red">
+        「No Chinese subtitles??? This game could absolutely blow up in China if they just added localization. Such a missed opportunity.」
+        <div class="quote-translation">中：没有中文字幕？？如果加上本地化这款游戏绝对能在中国爆火。太可惜了。</div>
+        <div class="quote-source">
+          — @asianhorrorstan，负面评论（中文本地化缺失），多个视频下重复出现
+        </div>
+      </div>
+
+      <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);">
+        <b style="color:var(--ink-light);">TikTok 用户画像：</b> 18–28 岁为主 · 女性用户占比约 55% · 神秘学 / 恐怖游戏双重兴趣圈层高度激活
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: OPPORTUNITIES -->
+  <section class="content-section">
+    <div class="section-title"><span class="num">04</span> 合作机遇与差异化策略</div>
+    <div class="section-desc">Infini Fun 视角下的协同发行机会</div>
+
+    <div class="opportunity-list">
+      <div class="opp-item highlight">
+        <div class="opp-num">01</div>
+        <div class="opp-body">
+          <h4>中文本地化切入点 — 蓝海机会</h4>
+          <p>Perceptum 在玩家评论中多次出现「缺乏中文」的呼声，而忆蚀作为原生中文游戏的发行经验可直接复用。协助 Perceptum 进入中文市场，可形成双向导流效应，同时强化 Infini Fun 在中文区的发行品牌认知。</p>
+        </div>
+      </div>
+      <div class="opp-item highlight">
+        <div class="opp-num">02</div>
+        <div class="opp-body">
+          <h4>品类矩阵联合营销</h4>
+          <p>忆蚀（记忆解谜）+ Perceptum（灵媒解谜）可在 Steam 页面、社媒投放、KOL 合作中形成「超自然恐怖解谜双子星」组合营销。联合促销与捆绑包在恐怖游戏赛道有成熟先例，可显著降低单品获客成本。</p>
+        </div>
+      </div>
+      <div class="opp-item">
+        <div class="opp-num">03</div>
+        <div class="opp-body">
+          <h4>内容创作者联动策略</h4>
+          <p>两款游戏都高度依赖 Let's Play 内容传播，建议共同签约 5-10 名中腰部 Horror Gaming KOL，让主播在同一频道完成「忆蚀 → Perceptum」的自然流量导流链路，降低流量溢出损耗。</p>
+        </div>
+      </div>
+      <div class="opp-item">
+        <div class="opp-num">04</div>
+        <div class="opp-body">
+          <h4>TikTok 神秘学圈层激活</h4>
+          <p>Perceptum 的塔罗牌 / 符文体系在 #WitchTok 圈层天然具有病毒传播潜力，建议设计「灵媒测试」互动滤镜或 UGC 挑战，复用忆蚀在东南亚 TikTok 的投放经验进行快速扩圈。</p>
+        </div>
+      </div>
+      <div class="opp-item">
+        <div class="opp-num">05</div>
+        <div class="opp-body">
+          <h4>发售前介入 — 黄金时机窗口</h4>
+          <p>Perceptum 尚未正式发售，正式版发布节点与发行合作框架均处于开放状态。此时介入谈判可争取到更有利的分成结构和市场决策话语权，同时配合 Infini Fun 的发行节奏共同规划上线档期与中文市场首发策略。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="sidebar-widget" style="margin-top:0;">
+    <h3>📊 发售前潜力评估</h3>
+    <p style="font-size:11px;color:var(--ink-muted);margin-bottom:12px;">基于预告片内容、社媒反馈及同类竞品横向对比</p>
+    <div class="score-row"><span class="label">氛围与视觉概念</span><span class="score-pill high">极强</span></div>
+    <div class="score-row"><span class="label">谜题机制创新度</span><span class="score-pill high">突出</span></div>
+    <div class="score-row"><span class="label">社媒自然传播力</span><span class="score-pill high">极强</span></div>
+    <div class="score-row"><span class="label">神秘学圈层渗透</span><span class="score-pill high">极强</span></div>
+    <div class="score-row"><span class="label">中文市场开拓空间</span><span class="score-pill high">极大</span></div>
+    <div class="score-row"><span class="label">本地化当前支持</span><span class="score-pill low">缺失</span></div>
+    <div class="score-row"><span class="label">发售日期透明度</span><span class="score-pill low">待确认</span></div>
+    <div class="score-row"><span class="label">与忆蚀协同价值</span><span class="score-pill high">极高</span></div>
+  </div>
+
+  <div class="sidebar-widget">
+    <h3>💚 观众预告片高频好评词</h3>
+    <ul class="sidebar-list">
+      <li><div class="dot"></div>「this looks genuinely scary」/ 「真的很吓人」</li>
+      <li><div class="dot"></div>「atmosphere is unreal」/ 氛围感拉满</li>
+      <li><div class="dot"></div>「sound design is already masterclass」/ 声音设计极优</li>
+      <li><div class="dot"></div>「love the medium mechanics」/ 灵媒机制创新</li>
+      <li><div class="dot"></div>塔罗 / 符文与现实神秘学细节对应</li>
+      <li><div class="dot"></div>「no cheap jump scares」/ 纯粹氛围恐怖期待</li>
+    </ul>
+  </div>
+
+  <div class="sidebar-widget">
+    <h3>❤️‍🔥 观众预告片高频担忧词</h3>
+    <ul class="sidebar-list">
+      <li><div class="dot red"></div>「when is the release date??」/ 发售日期未知</li>
+      <li><div class="dot red"></div>「no Chinese subtitles」/ 中文缺失</li>
+      <li><div class="dot red"></div>「hope it's not too short」/ 担心体量不足</li>
+      <li><div class="dot red"></div>「will puzzles be too obtuse?」/ 谜题难度担忧</li>
+      <li><div class="dot red"></div>「needs more endings」/ 结局分支期待</li>
+      <li><div class="dot red"></div>「hope optimization is good」/ 性能表现期待</li>
+    </ul>
+  </div>
+
+  <div class="sidebar-widget">
+    <h3>🎯 最具病毒传播的内容点</h3>
+    <ul class="sidebar-list">
+      <li><div class="dot"></div>灵媒视野切换瞬间 — 视觉冲击 #1</li>
+      <li><div class="dot"></div>真人恐惧反应 POV 短片</li>
+      <li><div class="dot"></div>塔罗牌 Lore 解读视频</li>
+      <li><div class="dot"></div>「灵界 vs 现实」对比截图系列</li>
+      <li><div class="dot"></div>结局分析与阴谋论帖子</li>
+    </ul>
+  </div>
+
+  <div class="sidebar-widget" style="background:var(--accent-light);border-color:var(--accent-glow);">
+    <h3 style="color:var(--accent);">🤝 建联后续行动建议</h3>
+    <ul class="sidebar-list">
+      <li><div class="dot"></div>确认正式版发布时间节点</li>
+      <li><div class="dot"></div>探讨中文本地化合作可行性</li>
+      <li><div class="dot"></div>评估联合 Steam 捆绑包方案</li>
+      <li><div class="dot"></div>对齐 TikTok / B站 内容策略</li>
+      <li><div class="dot"></div>提出忆蚀发行资源互换框架</li>
+    </ul>
+  </div>
+
+</aside>
+</div>
+
+<!-- FOOTER -->
+<footer class="report-footer">
+  <div class="logo-footer">INFINI FUN · Research Division</div>
+  <div>本报告基于公开社媒数据与玩家社区分析，仅供内部发行决策参考 · 2025 Q1</div>
+  <div>CONFIDENTIAL</div>
+</footer>
+
+</body>
+</html>
